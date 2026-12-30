@@ -1,0 +1,40 @@
+:host {
+  display: block;
+  min-width: 0;
+  color: inherit;
+  font-family: inherit;
+}
+
+.season-picker {
+  display: flex;
+  height: 37px;
+  align-items: center;
+  gap: 9px;
+  padding: 0 8px 0 11px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-soft);
+}
+
+.season-picker > span {
+  color: var(--color-text-subtle);
+  font-size: 7px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+}
+
+.season-picker app-search-select {
+  width: 102px;
+}
+
+@media (max-width: 600px) {
+  .season-picker {
+    height: 34px;
+    gap: 6px;
+    padding-left: 8px;
+  }
+
+  .season-picker > span {
+    font-size: 7px;
+  }
+}
+

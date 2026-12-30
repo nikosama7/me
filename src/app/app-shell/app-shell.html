@@ -1,0 +1,98 @@
+<div class="app-shell">
+  <aside class="sidebar" [attr.aria-label]="'Main navigation' | translate">
+    <a class="brand" routerLink="/" [attr.aria-label]="'Apex Formula One home' | translate">
+      <span class="brand-mark" aria-hidden="true">A</span>
+      <span class="brand-copy"><strong>APEX</strong><small>FORMULA ONE</small></span>
+    </a>
+
+    <div class="sidebar-label">{{ 'YOUR GARAGE' | translate }}</div>
+    <nav class="side-nav">
+      <a
+        class="nav-link"
+        routerLink="/"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3.5" y="3.5" width="7" height="7" rx="1.5" />
+          <rect x="13.5" y="3.5" width="7" height="7" rx="1.5" />
+          <rect x="3.5" y="13.5" width="7" height="7" rx="1.5" />
+          <rect x="13.5" y="13.5" width="7" height="7" rx="1.5" />
+        </svg>
+        {{ 'Overview & calendar' | translate }}
+      </a>
+      <a class="nav-link" routerLink="/standings" routerLinkActive="active">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5 20V9m7 11V4m7 16v-8M3 20h18" />
+        </svg>
+        {{ 'Championship standings' | translate }}
+      </a>
+      <a class="nav-link" routerLink="/about" routerLinkActive="active">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="8.5" />
+          <path d="M12 11v5m0-8h.01" />
+        </svg>
+        {{ 'About' | translate }}
+      </a>
+    </nav>
+
+    <div class="sidebar-season">
+      <span class="season-orbit" aria-hidden="true"><span></span></span>
+      <div>
+        <small>{{ 'NOW VIEWING' | translate }}</small>
+        <strong>{{ selectedSeason() }} {{ 'SEASON' | translate }}</strong>
+      </div>
+      <span class="season-dot" aria-hidden="true"></span>
+    </div>
+
+    <div class="sidebar-bottom">
+      <div class="flag-stripe" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <p>{{ 'Every lap tells' | translate }}<br />{{ 'a story.' | translate }}</p>
+      <span>{{ 'MADE FOR THE RACE WEEKEND' | translate }}</span>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <div class="mobile-brand">
+        <span class="brand-mark" aria-hidden="true">A</span>
+        <span class="brand-copy"><strong>APEX</strong><small>FORMULA ONE</small></span>
+      </div>
+      <div class="breadcrumbs">
+        <span>{{ 'RACE CENTRE' | translate }}</span>
+        <span class="crumb-slash">/</span>
+        <strong>{{ 'F1 DATABASE' | translate }}</strong>
+      </div>
+      <nav class="mobile-nav" [attr.aria-label]="'Main navigation' | translate">
+        <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">{{
+          'Overview' | translate
+        }}</a>
+        <a routerLink="/standings" routerLinkActive="active">{{ 'Standings' | translate }}</a>
+        <a routerLink="/about" routerLinkActive="active">{{ 'About' | translate }}</a>
+      </nav>
+      <button
+        type="button"
+        class="language-toggle"
+        [attr.aria-label]="
+          (i18n.language() === 'en' ? 'Switch language to Greek' : 'Switch language to English')
+            | translate
+        "
+        (click)="toggleLanguage()"
+      >
+        {{ i18n.language() === 'en' ? 'ΕΛ' : 'EN' }}
+      </button>
+      <span class="api-status"><i></i> {{ 'F1 DATA' | translate }}</span>
+    </header>
+
+    <router-outlet />
+
+    <footer class="page-footer">
+      <span><b>APEX</b> &nbsp; {{ 'RACE CENTRE' | translate }}</span>
+      <span
+        >{{ 'DATA POWERED BY' | translate }}
+        <a href="https://f1api.dev" target="_blank" rel="noreferrer">F1API.DEV</a></span
+      >
+      <span>{{ 'LIVE SEASON DATA' | translate }} <i></i></span>
+    </footer>
+  </main>
+</div>

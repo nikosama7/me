@@ -1,0 +1,84 @@
+<section class="season-points-panel">
+  <header class="season-points-heading">
+    <div>
+      <span class="eyebrow">{{ 'RACE-BY-RACE' | translate }}</span>
+      <h3>{{ selectedName() }}</h3>
+      <p>{{ 'Grand Prix and sprint points at each round, plus the running total.' | translate }}</p>
+    </div>
+    @if (showClearButton()) {
+      <button
+        type="button"
+        class="points-clear"
+        [attr.aria-label]="'Clear selected standings row' | translate"
+        (click)="clearSelection.emit()"
+      >
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <path d="m4 4 8 8m0-8-8 8" />
+        </svg>
+      </button>
+    }
+  </header>
+
+  @if (error()) {
+    <div class="points-message" role="alert">
+      {{ error() | translate }}
+    </div>
+  } @else if (calendarLoading() || loading()) {
+    <p class="points-message" aria-live="polite">
+      {{
+        (calendarLoading() ? 'Loading race calendar…' : 'Loading race-by-race points…') | translate
+      }}
+    </p>
+  } @else if (rows().length === 0) {
+    <p class="points-message">
+      {{ 'No completed races are available for this season.' | translate }}
+    </p>
+  } @else {
+    <div
+      class="points-chart"
+      role="img"
+      [attr.aria-label]="'Points earned in each completed race' | translate"
+    >
+      @for (event of chartRows(); track `${event.round}-${event.session}`) {
+        <div class="points-chart-row" [class.sprint-event]="event.session === 'sprint'">
+          <span class="points-chart-race">
+            <b>R{{ event.round.toString().padStart(2, '0') }}</b>
+            <span class="points-session-label">{{ sessionLabel(event.session) | translate }}</span>
+            <span>{{ event.raceName }}</span>
+          </span>
+          <div class="points-chart-bars">
+            @if (event.status) {
+              <b class="event-status">{{ event.status }}</b>
+            } @else {
+              <span class="points-bar" [style.width.%]="event.barWidth"></span>
+              <b>{{ event.points }}</b>
+            }
+          </div>
+        </div>
+      }
+    </div>
+
+    <div class="table-scroll points-table-scroll">
+      <table class="race-points-table">
+        <thead>
+          <tr>
+            <th scope="col">{{ 'ROUND' | translate }}</th>
+            <th scope="col" class="grand-prix-column">{{ 'GRAND PRIX' | translate }}</th>
+            <th scope="col" class="numeric-cell">{{ 'POINTS' | translate }}</th>
+            <th scope="col" class="numeric-cell">{{ 'SEASON TOTAL' | translate }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (race of rows(); track race.round) {
+            <tr>
+              <td>R{{ race.round.toString().padStart(2, '0') }}</td>
+              <td class="grand-prix-column">{{ race.raceName }}</td>
+              <td class="numeric-cell points-cell">{{ formatRoundPoints(race) }}</td>
+              <td class="numeric-cell">{{ race.total }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>

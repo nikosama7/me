@@ -1,0 +1,86 @@
+<div class="table-scroll">
+  <table class="standings-table">
+    <thead>
+      <tr>
+        <th scope="col">POS</th>
+        <th scope="col">{{ category() | translate }}</th>
+        <th scope="col" class="numeric-cell">{{ 'WINS' | translate }}</th>
+        <th scope="col" class="numeric-cell">{{ 'POINTS' | translate }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of rows(); track row.position) {
+        <tr
+          [class.favorite-standing]="isFavorite(row)"
+          [attr.aria-label]="'Open standings details for {name}' | translate: { name: row.name }"
+          tabindex="0"
+          (click)="selectRow(row)"
+          (keydown.enter)="selectRow(row)"
+          (keydown.space)="selectRow(row); $event.preventDefault()"
+        >
+          <td class="position-cell">
+            <span
+              [class.position-podium]="row.position <= 3"
+              [class.position-gold]="row.position === 1"
+              [class.position-silver]="row.position === 2"
+              [class.position-bronze]="row.position === 3"
+              >{{ row.position.toString().padStart(2, '0') }}</span
+            >
+          </td>
+          <td>
+            <div class="standing-competitor">
+              @if (row.number) {
+                <span class="driver-number">#{{ row.number }}</span>
+              } @else {
+                <span class="driver-number driver-number-placeholder" aria-hidden="true"></span>
+              }
+              <span class="standing-competitor-copy">
+                <strong>{{ row.name }}</strong>
+                <small>{{ row.detail }}</small>
+              </span>
+              @if (isFavorite(row)) {
+                <span class="favorite-badge">{{ 'FAVORITE' | translate }}</span>
+              }
+              @if (row.id) {
+                <button
+                  type="button"
+                  class="compare-action"
+                  [class.added]="isInComparison(row)"
+                  [disabled]="comparisonIsFull(row)"
+                  [attr.aria-label]="
+                    (isInComparison(row)
+                      ? 'Remove {name} from comparison'
+                      : 'Add {name} to comparison'
+                    ) | translate: { name: row.name }
+                  "
+                  [attr.title]="
+                    (isInComparison(row)
+                      ? 'Remove {name} from comparison'
+                      : 'Add {name} to comparison'
+                    ) | translate: { name: row.name }
+                  "
+                  (click)="comparisonToggled.emit(row); $event.stopPropagation()"
+                >
+                  <svg viewBox="0 0 16 16" aria-hidden="true">
+                    <path d="M3 8h10" />
+                    @if (!isInComparison(row)) {
+                      <path d="M8 3v10" />
+                    }
+                  </svg>
+                </button>
+              }
+            </div>
+          </td>
+          <td class="numeric-cell">{{ row.wins }}</td>
+          <td class="numeric-cell points-cell">{{ row.points }}</td>
+        </tr>
+      } @empty {
+        <tr>
+          <td class="table-empty" colspan="4">
+            {{ 'No standings available for this season.' | translate }}
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

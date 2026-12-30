@@ -1,0 +1,11 @@
+<div class="season-picker">
+  <span>{{ 'SEASON' | translate }}</span>
+  <app-search-select
+    label="SEASON"
+    [options]="options"
+    [selectedValue]="selectedYear()"
+    placeholder="Choose a season"
+    [compact]="true"
+    (selectedValueChange)="changeYear($event)"
+  />
+</div>

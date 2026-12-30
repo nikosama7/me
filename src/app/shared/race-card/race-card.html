@@ -1,0 +1,78 @@
+<article class="race-card">
+  <div class="race-card-top">
+    <span class="race-round"
+      >R{{ race().round.toString().padStart(2, '0') }} <i></i> {{ season() }}</span
+    >
+    <div class="race-card-tags">
+      @if (hasSprint()) {
+        <span class="race-sprint-badge">{{ 'SPRINT WEEKEND' | translate }}</span>
+      }
+      <span
+        class="race-status"
+        [class.status-upcoming]="isRaceUpcoming(race())"
+        [class.status-unknown]="!isRaceUpcoming(race()) && !isRaceCompleted(race())"
+      >
+        <i></i>
+        {{
+          (isRaceUpcoming(race()) ? 'UPCOMING' : isRaceCompleted(race()) ? 'COMPLETED' : 'DATE TBC')
+            | translate
+        }}
+      </span>
+    </div>
+  </div>
+  <div class="race-card-main">
+    <span class="race-flag" aria-hidden="true">
+      @if (countryFlagUrl(race().circuit.country); as flagUrl) {
+        <img [src]="flagUrl" alt="" width="35" height="35" loading="lazy" decoding="async" />
+      } @else {
+        {{ countryFlag(race().circuit.country) }}
+      }
+    </span>
+    <div class="race-names">
+      <h3>{{ displayRaceName(race().raceName) }}</h3>
+      <span>{{ race().circuit.city }}, {{ race().circuit.country }}</span>
+    </div>
+    <span class="race-arrow" aria-hidden="true">↗</span>
+  </div>
+  <div class="race-card-bottom">
+    <span class="race-date">
+      <svg viewBox="0 0 18 18" aria-hidden="true">
+        <rect x="3" y="4" width="12" height="11" rx="1.5" />
+        <path d="M6 2.5v3M12 2.5v3M3 7.5h12" />
+      </svg>
+      {{ formatDate(race().schedule.race.date) }}
+    </span>
+    @if (isRaceCompleted(race())) {
+      @if (race().winner; as winner) {
+        <span class="race-winner"
+          ><b>{{ winner.shortName }}</b> {{ driverName(winner) }}</span
+        >
+      }
+    } @else {
+      <span class="race-circuit">{{ race().circuit.circuitName }}</span>
+    }
+    @if (isRaceCompleted(race()) || race().url) {
+      <div class="race-card-actions">
+        @if (race().url) {
+          <a
+            class="race-wiki-link"
+            [href]="race().url"
+            target="_blank"
+            rel="noopener noreferrer"
+            [attr.aria-label]="
+              'Open the Wikipedia article for {race}'
+                | translate: { race: displayRaceName(race().raceName) }
+            "
+          >
+            {{ 'Wikipedia' | translate }} <span aria-hidden="true">↗</span>
+          </a>
+        }
+        @if (isRaceCompleted(race())) {
+          <a class="race-details-link" [routerLink]="['/race', season(), race().round]">
+            {{ 'Full results' | translate }} <span aria-hidden="true">↗</span>
+          </a>
+        }
+      </div>
+    }
+  </div>
+</article>

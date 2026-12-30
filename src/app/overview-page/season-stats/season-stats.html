@@ -1,0 +1,46 @@
+<section class="stats-grid" [attr.aria-label]="'Season at a glance' | translate">
+  <article class="stat-card">
+    <div class="stat-top">
+      <span class="stat-icon calendar-icon" aria-hidden="true">
+        <svg viewBox="0 0 20 20">
+          <rect x="3" y="4.5" width="14" height="13" rx="2" />
+          <path d="M6.5 2.5v4M13.5 2.5v4M3 8h14" />
+        </svg>
+      </span>
+      <span class="stat-kicker">{{ 'ON THE CALENDAR' | translate }}</span>
+    </div>
+    <strong class="stat-value">{{ races().length }}<small> {{ 'ROUNDS' | translate }}</small></strong>
+    <span class="stat-foot">{{ 'The full season schedule' | translate }}</span>
+    <span class="stat-decoration" aria-hidden="true">01</span>
+  </article>
+  <article class="stat-card">
+    <div class="stat-top">
+      <span class="stat-icon flag-icon" aria-hidden="true">
+        <svg viewBox="0 0 20 20">
+          <path d="M5 17V3m0 1c5-3 7 3 12 0v9c-5 3-7-3-12 0" />
+        </svg>
+      </span>
+      <span class="stat-kicker">{{ 'RACE WEEKENDS' | translate }}</span>
+    </div>
+    <strong class="stat-value"
+      >{{ completedCount() }}<small> {{ 'COMPLETE' | translate }}</small></strong
+    >
+    <span class="stat-foot">{{ upcomingCount() }} {{ 'still to come' | translate }}</span>
+    <span class="stat-decoration" aria-hidden="true">02</span>
+  </article>
+  <article class="stat-card stat-card-accent">
+    <div class="stat-top">
+      <span class="stat-icon circuit-icon" aria-hidden="true">
+        <svg viewBox="0 0 20 20">
+          <path d="M4 13c-2-2 0-5 2-4s2 4 4 4 2-6 4-6 3 2 2 4-1 3-3 3-2-2-4-2-3 3-5 1Z" />
+        </svg>
+      </span>
+      <span class="stat-kicker">{{ 'HOST NATIONS' | translate }}</span>
+    </div>
+    <strong class="stat-value"
+      >{{ countryCount() }}<small> {{ 'COUNTRIES' | translate }}</small></strong
+    >
+    <span class="stat-foot">{{ 'One world. One grid.' | translate }}</span>
+    <span class="stat-decoration" aria-hidden="true">03</span>
+  </article>
+</section>

@@ -1,59 +1,46 @@
-# F1App
+# Apex — Formula One Race Centre
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.2.
+A responsive Angular dashboard for Formula One seasons, championship standings, race results, and circuits.
 
-## Development server
+## Features
 
-To start a local development server, run:
+- Browse seasons from 1950 through the current year.
+- Search races by Grand Prix, circuit, city, or country.
+- Filter the calendar by upcoming and completed races.
+- Browse driver and constructor championship standings, with favorite drivers and teams highlighted.
+- Choose favorite drivers and teams to highlight them in race classifications.
+- Open a driver's profile or a team's season page from the standings to see profile details, team drivers, and race-by-race points.
+- Compare two drivers or teams by cumulative season points after each race weekend.
+- Open completed races for full classifications, grid-to-finish position changes, circuit details, lap records, and the lap-record holder's team.
+- Compare teammates' qualifying and race head-to-head records, podiums, and championship points for a season.
+- View circuit lap length, race lap count, calculated race distance, and recent winners when the API provides the data.
+- View sprint and Grand Prix points separately, with non-finishing statuses shown in classifications.
+- Switch the interface between English and Greek; searchable pickers support seasons, drivers, and teams.
+- See a featured race with country flags, season summaries, and layouts tuned for mobile and desktop.
+- Refresh live data and receive an in-app message if the API is unavailable.
 
-```bash
-ng serve
-```
+API requests are centralized in `F1ApiService`; shared controls and data tables live in `src/app/shared`.
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Data source
 
-## Code scaffolding
+Race data, driver details, and driver portrait images are provided through [f1api.dev](https://f1api.dev). Country flag images are served by [FlagsAPI](https://flagsapi.com). No API key is required; an internet connection is needed, and external services and assets remain subject to their providers' terms.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## License and attribution
 
-```bash
-ng generate component component-name
-```
+The original project code is licensed under the [MIT License](./LICENSE). This license does not cover third-party F1 data, images, or trademarks. The application was created with AI assistance and is an independent project, not affiliated with or endorsed by Formula 1.
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+## Run locally
 
 ```bash
-ng test
+npm install
+npm start
 ```
 
-## Running end-to-end tests
+Open `http://localhost:4200/`.
 
-For end-to-end (e2e) testing, run:
+## Build and tests
 
 ```bash
-ng e2e
+npm run build
+npm test
 ```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.

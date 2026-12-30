@@ -1,0 +1,104 @@
+<section class="welcome-row">
+  <div>
+    <div class="eyebrow">
+      <span class="live-dot"></span>
+      {{ 'YOUR {year} RACE SEASON' | translate: { year: season() } }}
+    </div>
+    <h1>
+      {{ 'All eyes on' | translate }} <span>{{ 'the track.' | translate }}</span>
+    </h1>
+    <p>{{ 'Every round, every result. Your home for the season.' | translate }}</p>
+  </div>
+  <div class="welcome-actions">
+    <app-season-picker [year]="selectedSeason()" (yearChange)="seasonChange.emit($event)" />
+    <button
+      class="refresh-button"
+      type="button"
+      (click)="refresh.emit()"
+      [disabled]="loading()"
+      [attr.aria-label]="'Refresh race data' | translate"
+    >
+      <svg viewBox="0 0 20 20" aria-hidden="true">
+        <path
+          d="M16.2 8A6.5 6.5 0 0 0 5 4.7L3.5 6.2M3.5 6.2V2.8m0 3.4h3.4M3.8 12a6.5 6.5 0 0 0 11.2 3.3l1.5-1.5m0 0v3.4m0-3.4h-3.4"
+        />
+      </svg>
+    </button>
+    <div class="welcome-stamp" [attr.aria-label]="'Formula One race centre' | translate">
+      <span>F1</span><small>RACE<br />CENTRE</small>
+    </div>
+  </div>
+</section>
+
+@if (featureRace(); as feature) {
+  <section class="feature-card" [attr.aria-label]="'Featured race' | translate">
+    <div class="feature-text">
+      <div class="feature-topline">
+        <span class="feature-tag">
+          <i></i>{{ (featureIsUpcoming() ? 'UP NEXT' : 'SEASON HIGHLIGHT') | translate }}
+        </span>
+        <span class="round-number">
+          {{ 'ROUND' | translate }} {{ feature.round.toString().padStart(2, '0') }}
+        </span>
+      </div>
+      <div class="feature-title-wrap">
+        <span class="feature-flag" aria-hidden="true">
+          @if (countryFlagUrl(feature.circuit.country, 64); as flagUrl) {
+            <img [src]="flagUrl" alt="" width="64" height="64" loading="lazy" decoding="async" />
+          } @else {
+            {{ countryFlag(feature.circuit.country) }}
+          }
+        </span>
+        <h2>{{ displayRaceName(feature.raceName) }}</h2>
+        <p class="feature-place">{{ feature.circuit.city }}, {{ feature.circuit.country }}</p>
+      </div>
+      <div class="feature-divider"></div>
+      <div class="feature-meta">
+        <div>
+          <span class="meta-label">{{
+            (featureIsUpcoming() ? 'LIGHTS OUT' : 'RACE DAY') | translate
+          }}</span>
+          <strong>{{ formatDate(feature.schedule.race.date) }}</strong>
+        </div>
+        <div>
+          <span class="meta-label">{{ 'THE CIRCUIT' | translate }}</span>
+          <strong>{{ feature.circuit.circuitName }}</strong>
+        </div>
+        @if (!featureIsUpcoming() && feature.winner) {
+          <div>
+            <span class="meta-label">{{ 'RACE WINNER' | translate }}</span>
+            <strong>{{ driverName(feature.winner) }}</strong>
+          </div>
+        }
+      </div>
+      <a class="button button-light" href="#calendar">
+        {{ 'Explore the calendar' | translate }} <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+    <div class="feature-art" aria-hidden="true">
+      <span class="art-label">{{ 'FULL THROTTLE' | translate }}</span>
+      <span class="art-round">R{{ feature.round.toString().padStart(2, '0') }}</span>
+      <svg class="track-art" viewBox="0 0 440 280" fill="none">
+        <path
+          d="M63 151c12-37 41-53 77-37l32 14c19 8 37 2 43-16l12-38c8-26 35-39 60-29l40 16c24 10 34 39 22 62l-19 35c-13 25-2 54 24 64l20 8c28 11 35 48 13 68l-22 20c-18 17-47 15-63-4l-36-42c-17-20-45-20-62-1l-22 25c-16 18-44 21-62 6l-37-31c-22-19-20-54 4-70l18-12c15-10 23-26 17-42l-12-34Z"
+          stroke="white"
+          stroke-width="2.2"
+          stroke-dasharray="6 7"
+        />
+        <path
+          d="M130 127c13-23 27-16 42-9l32 14c35 15 68-3 80-38l5-15c3-10 12-14 21-10l34 14c9 4 12 14 8 22l-19 35c-25 46-5 102 43 121l14 6-14 13-21-26c-31-37-84-39-118-2l-20 23-30-25 16-11c40-27 56-75 40-114-17-41-55-53-88-33l-20 12-19-12Z"
+          stroke="white"
+          stroke-width="2.2"
+        />
+        <circle cx="221" cy="145" r="5" fill="#e10600" />
+        <path d="M213 145h16M221 137v16" stroke="white" stroke-width="1.5" />
+      </svg>
+      <div class="art-caption">
+        <span>{{ 'BUILT ON' | translate }}<br />{{ 'PURE SPEED' | translate }}</span>
+        <span class="art-caption-line"></span>
+        <span>{{ season() }} {{ 'SEASON' | translate }}</span>
+      </div>
+    </div>
+    <div class="feature-redline"></div>
+  </section>
+}

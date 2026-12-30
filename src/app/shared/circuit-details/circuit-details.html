@@ -1,0 +1,87 @@
+<section class="circuit-panel">
+  <div class="circuit-heading">
+    <span class="circuit-flag">
+      @if (countryFlagUrl(circuit().country, 64); as flagUrl) {
+        <img
+          [src]="flagUrl"
+          [alt]="circuit().country + ' flag'"
+          width="64"
+          height="64"
+          loading="lazy"
+          decoding="async"
+        />
+      } @else {
+        <span aria-hidden="true">{{ countryFlag(circuit().country) }}</span>
+      }
+    </span>
+    <div>
+      <span class="eyebrow">{{ 'THE CIRCUIT' | translate }}</span>
+      <h2>{{ circuit().circuitName }}</h2>
+      <p>{{ circuit().city }}, {{ circuit().country }}</p>
+    </div>
+  </div>
+  <div class="circuit-metrics">
+    <div>
+      <span>{{ 'TRACK LENGTH' | translate }}</span><strong>{{ trackLength() }}</strong>
+    </div>
+    <div>
+      <span>{{ 'LAPS' | translate }}</span><strong>{{
+        laps() ?? ('Not available' | translate)
+      }}</strong>
+    </div>
+    <div>
+      <span>{{ 'RACE DISTANCE' | translate }}</span><strong>{{ raceDistance() }}</strong>
+    </div>
+    <div>
+      <span>{{ 'CORNERS' | translate }}</span><strong>{{ cornerCount() }}</strong>
+    </div>
+    <div>
+      <span>{{ 'LAP RECORD' | translate }}</span>
+      <strong>{{ circuit().lapRecord || ('Not available' | translate) }}</strong>
+      @if (circuit().fastestLapYear) {
+        <small>
+          {{ circuit().fastestLapYear }} · {{ recordHolderName() || recordHolderId() }}
+          @if (recordHolderTeamName()) {
+            · {{ recordHolderTeamName() }}
+          }
+        </small>
+        @if (recordHolderError()) {
+          <small role="status">
+            {{ 'Lap record details unavailable' | translate }}:
+            {{ recordHolderError() | translate }}
+          </small>
+        }
+      }
+    </div>
+    <div>
+      <span>{{ 'FIRST GRAND PRIX' | translate }}</span>
+      <strong>{{ circuit().firstParticipationYear || ('Not available' | translate) }}</strong>
+    </div>
+  </div>
+  @if (raceMetadataError()) {
+    <p class="circuit-data-error" role="status">
+      {{ 'Race distance details unavailable' | translate }}: {{ raceMetadataError() | translate }}
+    </p>
+  }
+  <div class="circuit-history">
+    <span class="eyebrow">{{ 'RECENT WINNERS' | translate }}</span>
+    @if (pastWinnersLoading()) {
+      <p>{{ 'Loading past winners…' | translate }}</p>
+    } @else if (pastWinnersError()) {
+      <p role="status">
+        {{ 'Circuit history unavailable' | translate }}: {{ pastWinnersError() | translate }}
+      </p>
+    } @else if (pastWinners().length) {
+      <ul>
+        @for (winner of pastWinners(); track $index) {
+          <li>
+            <strong>{{ winner.year }}</strong> · {{ winner.driver.name }}
+            {{ winner.driver.surname }}
+          </li>
+        }
+      </ul>
+    } @else {
+      <p>{{ 'No recent winners available.' | translate }}</p>
+    }
+  </div>
+</section>

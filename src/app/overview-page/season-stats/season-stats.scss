@@ -1,0 +1,138 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.stat-card {
+  position: relative;
+  min-height: 116px;
+  overflow: hidden;
+  padding: 14px 16px;
+  border: 1px solid var(--color-border-soft);
+  background: var(--color-surface-soft);
+}
+
+.stat-card-accent {
+  background: var(--color-surface-muted);
+}
+
+.stat-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.stat-icon {
+  display: grid;
+  width: 23px;
+  height: 23px;
+  place-items: center;
+  color: var(--color-brand);
+  background: var(--color-brand-soft);
+}
+
+.stat-icon svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.stat-kicker {
+  color: var(--color-text-muted);
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.stat-value {
+  display: block;
+  position: relative;
+  z-index: 1;
+  margin-top: 10px;
+  color: var(--color-ink);
+  font: 700 27px/0.9 var(--font-display);
+  letter-spacing: -0.2px;
+}
+
+.stat-value small {
+  color: var(--color-text-muted);
+  font: 700 8px var(--font-body);
+  letter-spacing: 0.8px;
+}
+
+.stat-foot {
+  display: block;
+  margin-top: 5px;
+  color: var(--color-text-faint);
+  font-size: 8px;
+}
+
+.stat-decoration {
+  position: absolute;
+  right: 8px;
+  bottom: -13px;
+  color: color-mix(in srgb, var(--color-ink) 2%, transparent);
+  font: 900 70px/0.9 var(--font-display);
+}
+
+@media (max-width: 600px) {
+  .stats-grid {
+    gap: 7px;
+    margin-top: 9px;
+  }
+
+  .stat-card {
+    min-height: 100px;
+    padding: 10px 9px;
+  }
+
+  .stat-top {
+    display: block;
+  }
+
+  .stat-icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  .stat-kicker {
+    display: block;
+    margin-top: 6px;
+    font-size: 6px;
+    letter-spacing: 0.55px;
+    white-space: nowrap;
+  }
+
+  .stat-value {
+    margin-top: 10px;
+    font-size: 22px;
+  }
+
+  .stat-value small {
+    display: block;
+    margin-top: 3px;
+    font-size: 6px;
+  }
+
+  .stat-foot {
+    display: none;
+  }
+}
+
+@media (max-width: 370px) {
+  .stat-card {
+    padding-right: 7px;
+    padding-left: 7px;
+  }
+}

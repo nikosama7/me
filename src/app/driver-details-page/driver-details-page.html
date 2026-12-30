@@ -1,0 +1,92 @@
+<div class="driver-details-page">
+  <a class="back-link" routerLink="/standings">
+    <span aria-hidden="true">←</span> {{ 'Back to championship standings' | translate }}
+  </a>
+
+  @if (loading()) {
+    <section class="loading-state compact-state" aria-live="polite">
+      <span class="loading-mark" aria-hidden="true">A</span>
+      <span class="eyebrow">{{ 'DRIVER PROFILE' | translate }}</span>
+      <h1>{{ 'Loading driver details' | translate }}</h1>
+      <div class="loading-track"><span></span></div>
+    </section>
+  } @else if (error()) {
+    <section class="error-state compact-state" role="alert">
+      <span class="error-icon" aria-hidden="true">!</span>
+      <h1>{{ 'Driver details unavailable.' | translate }}</h1>
+      <p>{{ error() | translate }}</p>
+    </section>
+  } @else if (driverStanding(); as standing) {
+    <header class="driver-profile">
+      <app-driver-portrait variant="profile" [driver]="standing.driver" />
+      <div class="driver-profile-copy">
+        <span class="eyebrow">
+          <span class="live-dot"></span>
+          {{ season() }} {{ 'SEASON' | translate }} · {{ 'DRIVER PROFILE' | translate }}
+        </span>
+        <h1>{{ driverName(standing.driver) }}</h1>
+        <a class="team-link" [routerLink]="['/team', season(), standing.teamId]">
+          {{ standing.team.teamName }} <span aria-hidden="true">↗</span>
+        </a>
+        @if (standing.driver.url) {
+          <a
+            class="driver-wiki-link"
+            [href]="standing.driver.url"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {{ 'Wikipedia' | translate }} <span aria-hidden="true">↗</span>
+          </a>
+        }
+      </div>
+    </header>
+
+    <section class="driver-summary" [attr.aria-label]="'Season driver summary' | translate">
+      <article>
+        <span>{{ 'CHAMPIONSHIP POSITION' | translate }}</span>
+        <strong>#{{ standing.position }}</strong>
+      </article>
+      <article>
+        <span>{{ 'POINTS' | translate }}</span>
+        <strong>{{ standing.points }}</strong>
+      </article>
+      <article>
+        <span>{{ 'WINS' | translate }}</span>
+        <strong>{{ standing.wins }}</strong>
+      </article>
+      @if (standing.driver.number) {
+        <article>
+          <span>{{ 'RACING NUMBER' | translate }}</span>
+          <strong>#{{ standing.driver.number }}</strong>
+        </article>
+      }
+      @if (standing.driver.birthday) {
+        <article>
+          <span>{{ 'BIRTHDATE' | translate }}</span>
+          <strong>{{ formatDate(standing.driver.birthday) }}</strong>
+        </article>
+      }
+      @if (standing.driver.nationality) {
+        <article>
+          <span>{{ 'NATIONALITY' | translate }}</span>
+          <strong>{{ standing.driver.nationality }}</strong>
+        </article>
+      }
+    </section>
+
+    <app-race-points-panel
+      [selectedName]="driverName(standing.driver)"
+      [rows]="racePoints()"
+      [chartRows]="racePointsChart()"
+      [loading]="racePointsLoading()"
+      [calendarLoading]="calendarLoading()"
+      [error]="racePointsError()"
+      [showClearButton]="false"
+    />
+  } @else if (notFound()) {
+    <section class="error-state compact-state" role="status">
+      <span class="error-icon" aria-hidden="true">!</span>
+      <h1>{{ 'Driver not found for this season.' | translate }}</h1>
+    </section>
+  }
+</div>

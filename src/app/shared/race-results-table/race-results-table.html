@@ -1,0 +1,58 @@
+<div class="table-scroll">
+  <table class="race-results-table">
+    <thead>
+      <tr>
+        <th scope="col">{{ 'POS' | translate }}</th>
+        <th scope="col">{{ 'DRIVER' | translate }}</th>
+        <th scope="col">{{ 'CONSTRUCTOR' | translate }}</th>
+        <th scope="col">{{ 'GRID' | translate }}</th>
+        <th scope="col">{{ 'CHANGE' | translate }}</th>
+        <th scope="col">{{ 'TIME / GAP' | translate }}</th>
+        <th scope="col">{{ 'FAST LAP' | translate }}</th>
+        <th scope="col" class="numeric-cell">{{ 'PTS' | translate }}</th>
+        <th scope="col">{{ 'STATUS' | translate }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (result of results(); track result.driverId) {
+        <tr [class.favorite-result]="isFavorite(result)">
+          <td class="position-cell">
+            <span
+              [class.position-podium]="result.position !== null && result.position <= 3"
+              [class.position-gold]="result.position === 1"
+              [class.position-silver]="result.position === 2"
+              [class.position-bronze]="result.position === 3"
+            >
+              {{ result.position ?? '—' }}
+            </span>
+          </td>
+          <td>
+            <strong>{{ driverName(result.driver) }}</strong>
+            @if (isFavorite(result)) {
+              <span class="favorite-badge">{{ 'FAVORITE' | translate }}</span>
+            }
+          </td>
+          <td>{{ result.team.teamName }}</td>
+          <td>{{ result.gridPosition ?? '—' }}</td>
+          <td
+            class="position-change"
+            [class.position-gain]="isPositionGain(result)"
+            [class.position-loss]="isPositionLoss(result)"
+          >
+            {{ formatPositionChange(result) }}
+          </td>
+          <td>{{ result.time || '—' }}</td>
+          <td>{{ result.fastLap || '—' }}</td>
+          <td class="numeric-cell points-cell">{{ result.points }}</td>
+          <td>{{ resultStatus(result) }}</td>
+        </tr>
+      } @empty {
+        <tr>
+          <td class="table-empty" colspan="9">
+            {{ 'Race results have not been published yet.' | translate }}
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

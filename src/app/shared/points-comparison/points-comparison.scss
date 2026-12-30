@@ -1,0 +1,363 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.comparison-panel {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+  overflow: visible;
+  border: 1px solid var(--color-border);
+  border-radius: 0.9rem;
+  background: var(--color-surface);
+}
+
+.comparison-heading h2 {
+  margin: 0.35rem 0;
+  color: var(--color-ink-strong);
+  font-size: 1.35rem;
+}
+
+.comparison-heading p,
+.chart-hint {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+}
+
+.eyebrow {
+  color: var(--color-text-muted);
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.comparison-selections {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.selection-chip {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: 2rem;
+  background: var(--color-surface-alt);
+}
+
+.selection-chip strong {
+  overflow: hidden;
+  color: var(--color-ink-muted);
+  font-size: 0.75rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.selection-chip button {
+  display: grid;
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  color: var(--color-ink-muted);
+  background: var(--color-surface-muted);
+  padding: 0;
+  line-height: 0;
+  cursor: pointer;
+}
+
+.selection-chip button svg {
+  width: 10px;
+  height: 10px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-width: 1.5;
+}
+
+.comparison-message {
+  margin: 1rem 0 0;
+  padding: 1rem;
+  color: var(--color-ink-muted);
+  background: var(--color-page);
+  border-radius: 0.6rem;
+  font-size: 0.85rem;
+}
+
+.comparison-totals {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem;
+  margin: 1rem 0;
+  padding: 1rem;
+  background: var(--color-page);
+  border-radius: 0.7rem;
+}
+
+.competitor-total {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.competitor-total > span:nth-child(2) {
+  overflow: hidden;
+  color: var(--color-ink-muted);
+  font-size: 0.78rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.competitor-total strong {
+  margin-left: auto;
+  color: var(--color-ink-strong);
+  font-size: 1.4rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.current-gap {
+  display: grid;
+  justify-items: center;
+  gap: 0.2rem;
+  padding: 0 0.8rem;
+  border-right: 1px solid var(--color-border);
+  border-left: 1px solid var(--color-border);
+}
+
+.current-gap span,
+.current-gap strong {
+  color: var(--color-ink-muted);
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.current-gap strong {
+  color: var(--color-brand);
+  font-size: 1rem;
+}
+
+.series-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+}
+
+.first-series {
+  background: var(--color-brand);
+}
+
+.second-series {
+  background: var(--color-blue);
+}
+
+.comparison-chart-scroll {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+
+.comparison-chart {
+  position: relative;
+  height: 280px;
+  min-width: 100%;
+}
+
+.comparison-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 260px;
+  overflow: visible;
+}
+
+.chart-gridline {
+  stroke: var(--color-border-soft);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.chart-line {
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.first-line {
+  stroke: var(--color-brand);
+}
+
+.second-line {
+  stroke: var(--color-blue);
+}
+
+.first-point {
+  fill: var(--color-brand);
+}
+
+.second-point {
+  fill: var(--color-blue);
+}
+
+.weekend-markers {
+  position: absolute;
+  inset: 0;
+}
+
+.weekend-marker {
+  position: absolute;
+  bottom: 0;
+  z-index: 1;
+}
+
+.weekend-marker-button {
+  position: relative;
+  display: grid;
+  min-width: 38px;
+  height: 27px;
+  place-items: center;
+  padding: 0 0.35rem;
+  transform: translateX(-50%);
+  border: 1px solid var(--color-border);
+  border-radius: 0.35rem;
+  color: var(--color-ink-muted);
+  background: var(--color-surface);
+  font-size: 0.65rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.weekend-marker-button:hover,
+.weekend-marker-button:focus-visible {
+  border-color: var(--color-brand);
+  color: var(--color-brand);
+  outline: 2px solid var(--color-brand-outline);
+}
+
+.weekend-marker.edge-left .weekend-marker-button {
+  transform: none;
+}
+
+.weekend-marker.edge-right .weekend-marker-button {
+  transform: translateX(-100%);
+}
+
+.weekend-tooltip {
+  position: absolute;
+  bottom: calc(100% + 0.55rem);
+  left: 50%;
+  z-index: 5;
+  display: none;
+  width: 245px;
+  padding: 0.8rem;
+  transform: translateX(-50%);
+  border: 1px solid var(--color-border);
+  border-radius: 0.55rem;
+  color: var(--color-ink-muted);
+  background: var(--color-surface);
+  box-shadow: 0 8px 24px var(--color-shadow-strong);
+  text-align: left;
+  white-space: normal;
+}
+
+.weekend-marker.edge-left .weekend-tooltip {
+  left: 0;
+  transform: none;
+}
+
+.weekend-marker.edge-right .weekend-tooltip {
+  right: 0;
+  left: auto;
+  transform: none;
+}
+
+.weekend-marker-button:hover .weekend-tooltip,
+.weekend-marker-button:focus-visible .weekend-tooltip {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.tooltip-title {
+  margin-bottom: 0.25rem;
+  color: var(--color-ink);
+  font-size: 0.8rem;
+}
+
+.tooltip-line {
+  display: grid;
+  grid-template-columns: 9px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.7rem;
+}
+
+.tooltip-line > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tooltip-line b {
+  font-variant-numeric: tabular-nums;
+}
+
+.weekend-tooltip small {
+  padding-left: 1.3rem;
+  color: var(--color-text-muted);
+  font-size: 0.63rem;
+}
+
+.tooltip-gap {
+  margin-top: 0.25rem;
+  padding-top: 0.35rem;
+  border-top: 1px solid var(--color-border-soft);
+  color: var(--color-brand);
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+
+.chart-hint {
+  margin-top: 0.5rem;
+  font-size: 0.7rem;
+}
+
+@media (max-width: 650px) {
+  .comparison-panel {
+    padding: 1rem;
+  }
+
+  .comparison-totals {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.6rem;
+    padding: 0.8rem;
+  }
+
+  .current-gap {
+    grid-row: span 2;
+    grid-column: 2;
+  }
+
+  .competitor-total {
+    gap: 0.4rem;
+  }
+
+  .competitor-total > span:nth-child(2) {
+    font-size: 0.68rem;
+  }
+
+  .competitor-total strong {
+    font-size: 1.1rem;
+  }
+}

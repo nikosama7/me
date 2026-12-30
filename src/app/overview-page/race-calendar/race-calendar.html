@@ -1,0 +1,77 @@
+<section class="calendar-section" id="calendar">
+  <div class="section-heading">
+    <div>
+      <div class="eyebrow">{{ 'MARK YOUR CALENDAR' | translate }}</div>
+      <h2>
+        {{ 'Every round,' | translate }} <span>{{ 'right here.' | translate }}</span>
+      </h2>
+    </div>
+    <span class="race-count">{{ visibleRaces().length }} {{ 'RACES' | translate }}</span>
+  </div>
+
+  <div class="calendar-toolbar">
+    <label class="search-box">
+      <svg viewBox="0 0 20 20" aria-hidden="true">
+        <circle cx="8.8" cy="8.8" r="5.8" />
+        <path d="m13 13 4 4" />
+      </svg>
+      <input
+        type="search"
+        [value]="searchTerm()"
+        (input)="search($event)"
+        [placeholder]="'Find a Grand Prix, circuit, or country' | translate"
+        [attr.aria-label]="'Search races' | translate"
+      />
+    </label>
+    <div class="filter-group" role="group" [attr.aria-label]="'Filter races' | translate">
+      <button
+        type="button"
+        [class.selected]="activeFilter() === 'all'"
+        (click)="setFilter('all')"
+      >
+        {{ 'All' | translate }}
+      </button>
+      <button
+        type="button"
+        [class.selected]="activeFilter() === 'upcoming'"
+        (click)="setFilter('upcoming')"
+      >
+        {{ 'Upcoming' | translate }}
+      </button>
+      <button
+        type="button"
+        [class.selected]="activeFilter() === 'completed'"
+        (click)="setFilter('completed')"
+      >
+        {{ 'Completed' | translate }}
+      </button>
+    </div>
+  </div>
+
+  @if (displayedRaces().length) {
+    <div class="race-grid">
+      @for (race of displayedRaces(); track race.raceId) {
+        <app-race-card [race]="race" [season]="season()" />
+      }
+    </div>
+    @if (!showAll() && visibleRaces().length > displayedRaces().length) {
+      <button class="show-more" type="button" (click)="showAll.set(true)">
+        {{ 'Show all {count} rounds' | translate: { count: visibleRaces().length } }}
+        <span aria-hidden="true">↓</span>
+      </button>
+    } @else if (showAll() && visibleRaces().length > 6) {
+      <button class="show-more" type="button" (click)="showAll.set(false)">
+        {{ 'Show less' | translate }} <span aria-hidden="true">↑</span>
+      </button>
+    }
+  } @else {
+    <div class="empty-state">
+      <span aria-hidden="true">⌕</span>
+      <strong>{{ 'No races found' | translate }}</strong>
+      <p>{{ 'Try another search or switch to a different filter.' | translate }}</p>
+      <button type="button" (click)="clearFilters()">
+        {{ 'Clear filters' | translate }}
+      </button>
+    </div>
+  }
+</section>

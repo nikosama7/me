@@ -1,0 +1,100 @@
+<div class="race-details-page">
+  <a class="back-link" routerLink="/" fragment="calendar">
+    <span aria-hidden="true">←</span> {{ 'Back to race calendar' | translate }}
+  </a>
+
+  @if (loading()) {
+    <section class="loading-state compact-state" aria-live="polite">
+      <span class="loading-mark" aria-hidden="true">A</span>
+      <span class="eyebrow">{{ 'CHECKING THE CLASSIFICATION' | translate }}</span>
+      <h1>{{ 'Loading race results' | translate }}</h1>
+      <div class="loading-track"><span></span></div>
+    </section>
+  } @else if (error()) {
+    <section class="error-state compact-state" role="alert">
+      <span class="error-icon" aria-hidden="true">!</span>
+      <span class="eyebrow">{{ 'RACE CONTROL' | translate }}</span>
+      <h1>{{ 'Results unavailable.' | translate }}</h1>
+      <p>{{ error() | translate }}</p>
+      <button type="button" class="button button-dark" (click)="refresh()">
+        {{ 'Try again' | translate }}
+      </button>
+    </section>
+  } @else if (result(); as data) {
+    <header class="race-details-heading">
+      <div class="eyebrow">
+        {{ 'ROUND' | translate }} {{ data.races.round.toString().padStart(2, '0') }}
+        <span class="crumb-slash">/</span>
+        {{ data.season }} {{ 'SEASON' | translate }}
+      </div>
+      <h1>{{ displayRaceName(data.races.raceName) }}</h1>
+      <p>
+        {{ data.races.circuit.city }}, {{ data.races.circuit.country }} ·
+        {{ formatDate(data.races.date) }}
+      </p>
+      @if (data.races.url) {
+        <a
+          class="race-wiki-link details-wiki-link"
+          [href]="data.races.url"
+          target="_blank"
+          rel="noopener noreferrer"
+          [attr.aria-label]="
+            'Open the Wikipedia article for {race}'
+              | translate: { race: displayRaceName(data.races.raceName) }
+          "
+        >
+          {{ 'Wikipedia' | translate }} <span aria-hidden="true">↗</span>
+        </a>
+      }
+      <button
+        class="refresh-button details-refresh"
+        type="button"
+        (click)="refresh()"
+        [attr.aria-label]="'Refresh race results' | translate"
+      >
+        <svg viewBox="0 0 20 20" aria-hidden="true">
+          <path
+            d="M16.2 8A6.5 6.5 0 0 0 5 4.7L3.5 6.2M3.5 6.2V2.8m0 3.4h3.4M3.8 12a6.5 6.5 0 0 0 11.2 3.3l1.5-1.5m0 0v3.4m0-3.4h-3.4"
+          />
+        </svg>
+      </button>
+    </header>
+
+    <app-circuit-details
+      [circuit]="data.races.circuit"
+      [laps]="circuitLaps()"
+      [pastWinners]="pastWinners()"
+      [pastWinnersLoading]="pastWinnersLoading()"
+      [pastWinnersError]="pastWinnersError()"
+      [raceMetadataError]="circuitMetadataError()"
+      [recordHolderName]="recordHolderName()"
+      [recordHolderTeamName]="recordHolder()?.team?.teamName ?? null"
+      [recordHolderError]="recordHolderError()"
+    />
+
+    @if (fastestLap(); as fastest) {
+      <aside class="fastest-lap-callout" [attr.aria-label]="'Race fastest lap' | translate">
+        <span class="eyebrow">{{ 'RACE FASTEST LAP' | translate }}</span>
+        <strong>{{ driverName(fastest.driver) }}</strong>
+        <span>{{ fastest.team.teamName }} · {{ fastest.fastLap }}</span>
+      </aside>
+    }
+
+    <section class="results-section">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">{{ 'CHEQUERED FLAG' | translate }}</div>
+          <h2>
+            {{ 'Race' | translate }} <span>{{ 'classification.' | translate }}</span>
+          </h2>
+        </div>
+        <span class="race-count">{{ data.races.results.length }} {{ 'ENTRIES' | translate }}</span>
+      </div>
+      <app-race-results-table
+        [results]="data.races.results"
+        [favoriteDriverId]="favorites.favoriteDriverId()"
+        [favoriteTeamId]="favorites.favoriteTeamId()"
+      />
+    </section>
+  }
+</div>

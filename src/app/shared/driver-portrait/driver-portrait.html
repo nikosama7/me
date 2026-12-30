@@ -1,0 +1,12 @@
+<span class="driver-portrait" [class.profile-portrait]="variant() === 'profile'">
+  <span class="driver-initials" aria-hidden="true">{{ initials() }}</span>
+  @if (driver().image) {
+    <img
+      [src]="driver().image"
+      [alt]="name()"
+      loading="lazy"
+      decoding="async"
+      (error)="hideBrokenImage($event)"
+    />
+  }
+</span>

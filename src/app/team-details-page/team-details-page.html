@@ -1,0 +1,155 @@
+<div class="team-details-page">
+  <a class="back-link" routerLink="/standings">
+    <span aria-hidden="true">←</span> {{ 'Back to championship standings' | translate }}
+  </a>
+
+  @if (loading()) {
+    <section class="loading-state compact-state" aria-live="polite">
+      <span class="loading-mark" aria-hidden="true">A</span>
+      <span class="eyebrow">{{ 'TEAM GARAGE' | translate }}</span>
+      <h1>{{ 'Loading team details' | translate }}</h1>
+      <div class="loading-track"><span></span></div>
+    </section>
+  } @else if (error()) {
+    <section class="error-state compact-state" role="alert">
+      <span class="error-icon" aria-hidden="true">!</span>
+      <h1>{{ 'Team details unavailable.' | translate }}</h1>
+      <p>{{ error() | translate }}</p>
+    </section>
+  } @else if (teamStanding(); as standing) {
+    <header class="page-intro team-intro">
+      <div>
+        <div class="eyebrow">
+          <span class="live-dot"></span>
+          {{ season() }} {{ 'SEASON' | translate }} · {{ 'TEAM GARAGE' | translate }}
+        </div>
+        <h1>{{ standing.team.teamName }}</h1>
+        <p>{{ standing.team.country ?? standing.team.nationality ?? '—' }}</p>
+      </div>
+      @if (standing.team.url) {
+        <a
+          class="team-wiki-link"
+          [href]="standing.team.url"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {{ 'Wikipedia' | translate }} <span aria-hidden="true">↗</span>
+        </a>
+      }
+    </header>
+
+    <section class="team-summary" [attr.aria-label]="'Season team summary' | translate">
+      <article>
+        <span>{{ 'CHAMPIONSHIP POSITION' | translate }}</span>
+        <strong>#{{ standing.position }}</strong>
+      </article>
+      <article>
+        <span>{{ 'POINTS' | translate }}</span>
+        <strong>{{ standing.points }}</strong>
+      </article>
+      <article>
+        <span>{{ 'WINS' | translate }}</span>
+        <strong>{{ standing.wins }}</strong>
+      </article>
+      @if (standing.team.firstAppearance) {
+        <article>
+          <span>{{ 'FIRST APPEARANCE' | translate }}</span>
+          <strong>{{ standing.team.firstAppearance }}</strong>
+        </article>
+      }
+    </section>
+
+    <section class="team-drivers-panel">
+      <header>
+        <div>
+          <span class="eyebrow">{{ 'THE GRID' | translate }}</span>
+          <h2>{{ 'Team drivers' | translate }}</h2>
+          <p class="comparison-note">
+            {{ 'Head-to-head shows driver wins–losses against teammates.' | translate }}
+          </p>
+        </div>
+        <span class="driver-count">{{ drivers().length }} {{ 'DRIVERS' | translate }}</span>
+      </header>
+      <div class="team-drivers-scroll">
+        <table class="team-drivers-table">
+          <thead>
+            <tr>
+              <th scope="col">{{ 'POS' | translate }}</th>
+              <th scope="col">{{ 'DRIVER' | translate }}</th>
+              <th scope="col" class="numeric-cell">{{ 'WINS' | translate }}</th>
+              <th scope="col" class="numeric-cell">{{ 'QUALI H2H' | translate }}</th>
+              <th scope="col" class="numeric-cell">{{ 'RACE H2H' | translate }}</th>
+              <th scope="col" class="numeric-cell">{{ 'PODIUMS' | translate }}</th>
+              <th scope="col" class="numeric-cell">{{ 'POINTS' | translate }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (driver of drivers(); track driver.driverId) {
+              <tr>
+                <td>{{ driver.position.toString().padStart(2, '0') }}</td>
+                <td>
+                  <a
+                    class="driver-link driver-identity"
+                    [routerLink]="['/driver', season(), driver.driverId]"
+                  >
+                    <app-driver-portrait [driver]="driver.driver" />
+                    @if (driver.driver.number) {
+                      <span class="driver-number">#{{ driver.driver.number }}</span>
+                    }
+                    {{ driverName(driver.driver) }}
+                  </a>
+                </td>
+                <td class="numeric-cell">{{ driver.wins }}</td>
+                <td class="numeric-cell">
+                  {{ driverPerformances().get(driver.driverId)?.qualifyingHeadToHead ?? '—' }}
+                </td>
+                <td class="numeric-cell">
+                  {{ driverPerformances().get(driver.driverId)?.raceHeadToHead ?? '—' }}
+                </td>
+                <td class="numeric-cell">
+                  {{ driverPerformances().get(driver.driverId)?.podiums ?? 0 }}
+                </td>
+                <td class="numeric-cell points-cell">{{ driver.points }}</td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="7" class="table-empty">
+                  {{ 'No drivers are listed for this team in this season.' | translate }}
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      @if (qualifyingLoading()) {
+        <p class="comparison-status" aria-live="polite">
+          {{ 'Loading qualifying comparisons…' | translate }}
+        </p>
+      } @else if (qualifyingError()) {
+        <p class="comparison-status" role="status">
+          {{ 'Qualifying comparisons unavailable' | translate }}:
+          {{ qualifyingError() | translate }}
+        </p>
+      } @else if (qualifyingCoverageWarning()) {
+        <p class="comparison-status" role="status">
+          {{ 'Qualifying data is unavailable for some completed rounds.' | translate }}
+        </p>
+      }
+    </section>
+
+    <app-race-points-panel
+      [selectedName]="standing.team.teamName"
+      [rows]="racePoints()"
+      [chartRows]="racePointsChart()"
+      [loading]="racePointsLoading()"
+      [calendarLoading]="calendarLoading()"
+      [error]="racePointsError()"
+      [showClearButton]="false"
+    />
+  } @else if (notFound()) {
+    <section class="error-state compact-state" role="status">
+      <span class="error-icon" aria-hidden="true">!</span>
+      <h1>{{ 'Team not found for this season.' | translate }}</h1>
+    </section>
+  }
+</div>

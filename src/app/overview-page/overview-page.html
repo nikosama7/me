@@ -1,0 +1,35 @@
+<div class="overview-page">
+  @if (loading() && !seasonData()) {
+    <section class="loading-state overview-loading" aria-live="polite">
+      <span class="loading-mark" aria-hidden="true">A</span>
+      <span class="eyebrow">{{ 'START YOUR ENGINES' | translate }}</span>
+      <h1>{{ 'Loading the grid' | translate }}</h1>
+      <p>
+        {{ 'Fetching the latest race data for {year}.' | translate: { year: selectedSeason() } }}
+      </p>
+      <div class="loading-track"><span></span></div>
+      <app-season-picker [year]="selectedSeason()" (yearChange)="changeSeason($event)" />
+    </section>
+  } @else if (error()) {
+    <section class="error-state overview-error" role="alert">
+      <span class="error-icon" aria-hidden="true">!</span>
+      <span class="eyebrow">{{ 'RADIO CHECK' | translate }}</span>
+      <h1>{{ 'We lost the connection.' | translate }}</h1>
+      <p>{{ error() | translate }}</p>
+      <button type="button" class="button button-dark" (click)="refresh()">
+        {{ 'Try again' | translate }} <span aria-hidden="true">↗</span>
+      </button>
+    </section>
+  } @else if (seasonData(); as data) {
+    <app-overview-hero
+      [races]="data.races"
+      [season]="data.season"
+      [selectedSeason]="selectedSeason()"
+      [loading]="loading()"
+      (seasonChange)="changeSeason($event)"
+      (refresh)="refresh()"
+    />
+    <app-season-stats [races]="data.races" />
+    <app-race-calendar [races]="data.races" [season]="data.season" />
+  }
+</div>

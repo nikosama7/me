@@ -1,0 +1,139 @@
+<div class="standings-page">
+  <section class="page-intro standings-intro">
+    <div>
+      <div class="eyebrow"><span class="live-dot"></span> {{ 'THE CHAMPIONSHIP' | translate }}</div>
+      <h1>
+        {{ 'One season.' | translate }} <span>{{ 'One champion.' | translate }}</span>
+      </h1>
+      <p>{{ 'Every point matters. Track the fight across the grid.' | translate }}</p>
+    </div>
+    <div class="page-controls">
+      <app-season-picker [year]="selectedSeason()" (yearChange)="changeSeason($event)" />
+      <button
+        class="refresh-button"
+        type="button"
+        (click)="refresh()"
+        [disabled]="standingsLoading()"
+        [attr.aria-label]="'Refresh championship standings' | translate"
+      >
+        <svg viewBox="0 0 20 20" aria-hidden="true">
+          <path
+            d="M16.2 8A6.5 6.5 0 0 0 5 4.7L3.5 6.2M3.5 6.2V2.8m0 3.4h3.4M3.8 12a6.5 6.5 0 0 0 11.2 3.3l1.5-1.5m0 0v3.4m0-3.4h-3.4"
+          />
+        </svg>
+      </button>
+    </div>
+  </section>
+
+  @if (standingsLoading()) {
+    <section class="loading-state compact-state" aria-live="polite">
+      <span class="loading-mark" aria-hidden="true">A</span>
+      <span class="eyebrow">{{ 'COUNTING DOWN THE POINTS' | translate }}</span>
+      <h1>{{ 'Loading the standings' | translate }}</h1>
+      <div class="loading-track"><span></span></div>
+    </section>
+  } @else if (standingsError()) {
+    <section class="error-state compact-state" role="alert">
+      <span class="error-icon" aria-hidden="true">!</span>
+      <h1>{{ 'Standings unavailable.' | translate }}</h1>
+      <p>{{ standingsError() | translate }}</p>
+      <button type="button" class="button button-dark" (click)="refresh()">
+        {{ 'Try again' | translate }}
+      </button>
+    </section>
+  } @else {
+    <section class="favorites-panel" [attr.aria-label]="'Favorite driver and team' | translate">
+      <div class="favorites-copy">
+        <span class="eyebrow">{{ 'YOUR FAVORITES' | translate }}</span>
+        <p>{{ 'Favorite drivers and teams are highlighted in race results.' | translate }}</p>
+      </div>
+      <div class="favorite-pickers">
+        <app-favorite-picker
+          label="FAVORITE DRIVER"
+          [options]="driverOptions()"
+          [selectedId]="favorites.favoriteDriverId()"
+          (selectedIdChange)="selectFavoriteDriver($event)"
+        />
+        <app-favorite-picker
+          label="FAVORITE TEAM"
+          [options]="constructorOptions()"
+          [selectedId]="favorites.favoriteTeamId()"
+          (selectedIdChange)="selectFavoriteTeam($event)"
+        />
+      </div>
+    </section>
+
+    <section class="leaderboard-panel" [attr.aria-label]="'Championship standings' | translate">
+      <div class="leaderboard-heading">
+        <div>
+          <span class="eyebrow">{{ 'SEASON' | translate }} {{ selectedSeason() }}</span>
+          <h2>{{ 'Championship standings' | translate }}</h2>
+        </div>
+        <div
+          class="standing-tabs"
+          role="tablist"
+          [attr.aria-label]="'Standings category' | translate"
+        >
+          <button
+            type="button"
+            role="tab"
+            [attr.aria-selected]="activeTab() === 'drivers'"
+            [class.selected]="activeTab() === 'drivers'"
+            (click)="selectTab('drivers')"
+          >
+            {{ 'Drivers' | translate }}
+          </button>
+          <button
+            type="button"
+            role="tab"
+            [attr.aria-selected]="activeTab() === 'constructors'"
+            [class.selected]="activeTab() === 'constructors'"
+            (click)="selectTab('constructors')"
+          >
+            {{ 'Constructors' | translate }}
+          </button>
+        </div>
+      </div>
+
+      @if (leader(); as champion) {
+        <div class="championship-leader">
+          <div class="leader-medal" aria-hidden="true">01</div>
+          <div class="leader-copy">
+            <span>{{ 'Championship leader' | translate }}</span>
+            <strong>{{ champion.name }}</strong>
+            <small>{{ champion.detail }}</small>
+          </div>
+          <div class="leader-points">
+            <strong>{{ champion.points }}</strong>
+            <span>{{ 'POINTS' | translate }}</span>
+          </div>
+        </div>
+      }
+
+      <app-standings-table
+        [rows]="rows()"
+        [category]="category()"
+        [favoriteDriverId]="favorites.favoriteDriverId()"
+        [favoriteTeamId]="favorites.favoriteTeamId()"
+        [comparisonIds]="comparisonIds()"
+        (rowSelected)="selectStanding($event)"
+        (comparisonToggled)="toggleComparison($event)"
+      />
+    </section>
+
+    <app-points-comparison
+      [firstId]="firstComparisonId()"
+      [secondId]="secondComparisonId()"
+      [firstName]="firstComparisonName()"
+      [secondName]="secondComparisonName()"
+      [firstTotal]="firstComparisonTotal()"
+      [secondTotal]="secondComparisonTotal()"
+      [rows]="comparisonRows()"
+      [loading]="pointsLoading()"
+      [calendarLoading]="calendarLoading()"
+      [error]="pointsError()"
+      (firstIdChange)="firstComparisonId.set($event)"
+      (secondIdChange)="secondComparisonId.set($event)"
+    />
+  }
+</div>

@@ -1,0 +1,24 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.overview-page {
+  padding-bottom: 1rem;
+}
+
+.overview-loading app-season-picker {
+  margin-top: 20px;
+}
+
+.overview-loading,
+.overview-error {
+  min-height: 72vh;
+}
+
+@media (max-width: 600px) {
+  .overview-loading,
+  .overview-error {
+    min-height: 70vh;
+  }
+}

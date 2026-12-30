@@ -1,0 +1,35 @@
+<div class="favorite-picker">
+  <span>{{ label() | translate }}</span>
+  <div class="favorite-picker-row">
+    <app-search-select
+      [label]="label()"
+      [options]="selectOptions()"
+      [selectedValue]="selectedId()"
+      placeholder="Choose a favorite"
+      [clearable]="true"
+      [disabled]="isLocked()"
+      (selectedValueChange)="select($event)"
+    />
+    @if (selectedId()) {
+      <button
+        type="button"
+        class="favorite-edit-button"
+        [attr.aria-pressed]="editing()"
+        [attr.aria-label]="(editing() ? 'Finish editing favorite' : 'Edit favorite') | translate"
+        [attr.title]="(editing() ? 'Finish editing favorite' : 'Edit favorite') | translate"
+        (click)="toggleEdit()"
+      >
+        @if (editing()) {
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <path d="m3 8 3.2 3.2L13 4.5" />
+          </svg>
+        } @else {
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <path d="m10.8 2.2 3 3L5.1 14H2v-3.1l8.8-8.7Z" />
+            <path d="m9.2 3.8 3 3" />
+          </svg>
+        }
+      </button>
+    }
+  </div>
+</div>

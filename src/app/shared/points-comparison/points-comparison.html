@@ -1,0 +1,176 @@
+<section class="comparison-panel" aria-labelledby="comparison-heading">
+  <header class="comparison-heading">
+    <div>
+      <span class="eyebrow">{{ 'SEASON COMPARISON' | translate }}</span>
+      <h2 id="comparison-heading">{{ 'Cumulative championship points' | translate }}</h2>
+      <p>{{ 'Add competitors using the plus button in the standings.' | translate }}</p>
+    </div>
+  </header>
+
+  <div class="comparison-selections" [attr.aria-label]="'Selected competitors' | translate">
+    @if (firstId()) {
+      <div class="selection-chip">
+        <span class="series-dot first-series"></span>
+        <strong>{{ firstName() }}</strong>
+        <button
+          type="button"
+          [attr.aria-label]="
+            'Remove {name} from comparison' | translate: { name: firstName() ?? '' }
+          "
+          (click)="firstIdChange.emit(null)"
+        >
+          <svg viewBox="0 0 12 12" aria-hidden="true">
+            <path d="m3 3 6 6M9 3 3 9" />
+          </svg>
+        </button>
+      </div>
+    }
+    @if (secondId()) {
+      <div class="selection-chip">
+        <span class="series-dot second-series"></span>
+        <strong>{{ secondName() }}</strong>
+        <button
+          type="button"
+          [attr.aria-label]="
+            'Remove {name} from comparison' | translate: { name: secondName() ?? '' }
+          "
+          (click)="secondIdChange.emit(null)"
+        >
+          <svg viewBox="0 0 12 12" aria-hidden="true">
+            <path d="m3 3 6 6M9 3 3 9" />
+          </svg>
+        </button>
+      </div>
+    }
+  </div>
+
+  @if (error()) {
+    <p class="comparison-message" role="alert">{{ error() | translate }}</p>
+  } @else if (calendarLoading() || (firstId() && secondId() && loading())) {
+    <p class="comparison-message" aria-live="polite">
+      {{
+        (calendarLoading() ? 'Loading race calendar…' : 'Loading race-by-race points…') | translate
+      }}
+    </p>
+  } @else if (!firstId() || !secondId()) {
+    <p class="comparison-message">
+      {{
+        (firstId()
+          ? 'Add one more competitor from the standings to compare.'
+          : 'Choose two competitors from the standings to compare their season.'
+        ) | translate
+      }}
+    </p>
+  } @else if (firstId() === secondId()) {
+    <p class="comparison-message">{{ 'Choose two different competitors.' | translate }}</p>
+  } @else if (rows().length === 0) {
+    <p class="comparison-message">
+      {{ 'No completed races are available for this season.' | translate }}
+    </p>
+  } @else {
+    <div class="comparison-totals">
+      <div class="competitor-total first-total">
+        <span class="series-dot first-series"></span>
+        <span>{{ firstName() }}</span>
+        <strong>{{ firstTotal() }}</strong>
+      </div>
+      <div class="current-gap">
+        <span>{{ 'CURRENT GAP' | translate }}</span>
+        <strong>{{ formatGap(gap()) }}</strong>
+      </div>
+      <div class="competitor-total second-total">
+        <span class="series-dot second-series"></span>
+        <span>{{ secondName() }}</span>
+        <strong>{{ secondTotal() }}</strong>
+      </div>
+    </div>
+
+    <div class="comparison-chart-scroll">
+      <div class="comparison-chart" [style.width.px]="chartWidth()">
+        <svg
+          class="comparison-svg"
+          viewBox="0 0 1000 260"
+          preserveAspectRatio="none"
+          role="img"
+          [attr.aria-label]="'Cumulative points after each completed race weekend' | translate"
+        >
+          <line x1="32" y1="220" x2="968" y2="220" class="chart-gridline" />
+          <line x1="32" y1="122" x2="968" y2="122" class="chart-gridline" />
+          <line x1="32" y1="24" x2="968" y2="24" class="chart-gridline" />
+          @if (plotPoints().length > 1) {
+            <polyline [attr.points]="firstLine()" class="chart-line first-line" />
+            <polyline [attr.points]="secondLine()" class="chart-line second-line" />
+          }
+          @for (point of plotPoints(); track point.round) {
+            <circle
+              [attr.cx]="point.xPercent * 10"
+              [attr.cy]="point.firstY"
+              r="4"
+              class="first-point"
+            />
+            <circle
+              [attr.cx]="point.xPercent * 10"
+              [attr.cy]="point.secondY"
+              r="4"
+              class="second-point"
+            />
+          }
+        </svg>
+
+        <div class="weekend-markers">
+          @for (point of plotPoints(); track point.round; let first = $first; let last = $last) {
+            <div
+              class="weekend-marker"
+              [class.edge-left]="first"
+              [class.edge-right]="last"
+              [style.left.%]="point.xPercent"
+            >
+              <button
+                type="button"
+                class="weekend-marker-button"
+                [attr.aria-label]="
+                  'Round {round}, {race}. {firstName} scored {firstPoints} points, total {firstTotal}. {secondName} scored {secondPoints} points, total {secondTotal}. Gap {gap}.'
+                    | translate
+                      : {
+                          round: point.round,
+                          race: point.raceName,
+                          firstName: firstName() ?? '',
+                          firstPoints: point.firstWeekendPoints,
+                          firstTotal: point.firstTotal,
+                          secondName: secondName() ?? '',
+                          secondPoints: point.secondWeekendPoints,
+                          secondTotal: point.secondTotal,
+                          gap: formatGap(point.gap),
+                        }
+                "
+              >
+                <span>R{{ point.round.toString().padStart(2, '0') }}</span>
+                <span class="weekend-tooltip" role="tooltip">
+                  <strong class="tooltip-title">{{ point.raceName }}</strong>
+                  <span class="tooltip-line">
+                    <i class="series-dot first-series"></i>
+                    <span>{{ firstName() }}</span>
+                    <b>{{ point.firstWeekendPoints }} {{ 'PTS' | translate }}</b>
+                  </span>
+                  <small>{{ 'SEASON TOTAL' | translate }}: {{ point.firstTotal }}</small>
+                  <span class="tooltip-line">
+                    <i class="series-dot second-series"></i>
+                    <span>{{ secondName() }}</span>
+                    <b>{{ point.secondWeekendPoints }} {{ 'PTS' | translate }}</b>
+                  </span>
+                  <small>{{ 'SEASON TOTAL' | translate }}: {{ point.secondTotal }}</small>
+                  <span class="tooltip-gap"
+                    >{{ 'GAP' | translate }}: {{ formatGap(point.gap) }}</span
+                  >
+                </span>
+              </button>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+    <p class="chart-hint">
+      {{ 'Hover over or focus a round to see weekend points and the gap.' | translate }}
+    </p>
+  }
+</section>
