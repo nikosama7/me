@@ -178,16 +178,13 @@
 
 .profile-photo {
   display: block;
-  width: 88px;
-  height: 88px;
+  width: 128px;
+  height: auto;
   margin-bottom: 26px;
-  border: 3px solid white;
-  border-radius: 50%;
+  border: 1px solid #b8d5c7;
+  border-radius: 8px;
   object-fit: cover;
-  object-position: center 30%;
-  box-shadow:
-    0 0 0 1px #b8d5c7,
-    0 0 0 6px #e3eee8;
+  box-shadow: 0 0 0 5px #e3eee8;
 }
 
 .hero-card .eyebrow {
