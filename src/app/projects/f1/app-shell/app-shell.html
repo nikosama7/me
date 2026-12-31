@@ -1,6 +1,6 @@
 <div class="app-shell">
   <aside class="sidebar" [attr.aria-label]="'Main navigation' | translate">
-    <a class="brand" routerLink="/" [attr.aria-label]="'Apex Formula One home' | translate">
+    <a class="brand" routerLink="/apps/f1" [attr.aria-label]="'Apex Formula One home' | translate">
       <span class="brand-mark" aria-hidden="true">A</span>
       <span class="brand-copy"><strong>APEX</strong><small>FORMULA ONE</small></span>
     </a>
@@ -9,7 +9,7 @@
     <nav class="side-nav">
       <a
         class="nav-link"
-        routerLink="/"
+        routerLink="/apps/f1"
         routerLinkActive="active"
         [routerLinkActiveOptions]="{ exact: true }"
       >
@@ -21,13 +21,13 @@
         </svg>
         {{ 'Overview & calendar' | translate }}
       </a>
-      <a class="nav-link" routerLink="/standings" routerLinkActive="active">
+      <a class="nav-link" routerLink="/apps/f1/standings" routerLinkActive="active">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M5 20V9m7 11V4m7 16v-8M3 20h18" />
         </svg>
         {{ 'Championship standings' | translate }}
       </a>
-      <a class="nav-link" routerLink="/about" routerLinkActive="active">
+      <a class="nav-link" routerLink="/apps/f1/about" routerLinkActive="active">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <circle cx="12" cy="12" r="8.5" />
           <path d="M12 11v5m0-8h.01" />
@@ -64,11 +64,16 @@
         <strong>{{ 'F1 DATABASE' | translate }}</strong>
       </div>
       <nav class="mobile-nav" [attr.aria-label]="'Main navigation' | translate">
-        <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">{{
-          'Overview' | translate
+        <a
+          routerLink="/apps/f1"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }"
+          >{{ 'Overview' | translate }}</a
+        >
+        <a routerLink="/apps/f1/standings" routerLinkActive="active">{{
+          'Standings' | translate
         }}</a>
-        <a routerLink="/standings" routerLinkActive="active">{{ 'Standings' | translate }}</a>
-        <a routerLink="/about" routerLinkActive="active">{{ 'About' | translate }}</a>
+        <a routerLink="/apps/f1/about" routerLinkActive="active">{{ 'About' | translate }}</a>
       </nav>
       <button
         type="button"

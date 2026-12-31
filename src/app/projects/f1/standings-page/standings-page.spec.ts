@@ -164,12 +164,12 @@ describe('StandingsPageComponent', () => {
     const page = fixture.componentInstance;
 
     page.selectStanding(page.rows()[0]);
-    expect(navigate).toHaveBeenLastCalledWith(['/driver', year, 'driver_1']);
+    expect(navigate).toHaveBeenLastCalledWith(['/apps/f1/driver', year, 'driver_1']);
 
     page.selectTab('constructors');
     page.selectStanding(page.rows()[0]);
 
-    expect(navigate).toHaveBeenLastCalledWith(['/team', year, 'team_1']);
+    expect(navigate).toHaveBeenLastCalledWith(['/apps/f1/team', year, 'team_1']);
   });
 
   it('builds cumulative points and gaps per completed race weekend', async () => {

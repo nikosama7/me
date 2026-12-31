@@ -1,5 +1,5 @@
 <div class="driver-details-page">
-  <a class="back-link" routerLink="/standings">
+  <a class="back-link" routerLink="/apps/f1/standings">
     <span aria-hidden="true">←</span> {{ 'Back to championship standings' | translate }}
   </a>
 
@@ -25,7 +25,7 @@
           {{ season() }} {{ 'SEASON' | translate }} · {{ 'DRIVER PROFILE' | translate }}
         </span>
         <h1>{{ driverName(standing.driver) }}</h1>
-        <a class="team-link" [routerLink]="['/team', season(), standing.teamId]">
+        <a class="team-link" [routerLink]="['/apps/f1/team', season(), standing.teamId]">
           {{ standing.team.teamName }} <span aria-hidden="true">↗</span>
         </a>
         @if (standing.driver.url) {

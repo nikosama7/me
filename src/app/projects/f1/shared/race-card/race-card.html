@@ -68,7 +68,7 @@
           </a>
         }
         @if (isRaceCompleted(race())) {
-          <a class="race-details-link" [routerLink]="['/race', season(), race().round]">
+          <a class="race-details-link" [routerLink]="['/apps/f1/race', season(), race().round]">
             {{ 'Full results' | translate }} <span aria-hidden="true">↗</span>
           </a>
         }

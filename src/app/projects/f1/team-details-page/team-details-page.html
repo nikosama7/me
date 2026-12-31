@@ -1,5 +1,5 @@
 <div class="team-details-page">
-  <a class="back-link" routerLink="/standings">
+  <a class="back-link" routerLink="/apps/f1/standings">
     <span aria-hidden="true">←</span> {{ 'Back to championship standings' | translate }}
   </a>
 
@@ -90,7 +90,7 @@
                 <td>
                   <a
                     class="driver-link driver-identity"
-                    [routerLink]="['/driver', season(), driver.driverId]"
+                    [routerLink]="['/apps/f1/driver', season(), driver.driverId]"
                   >
                     <app-driver-portrait [driver]="driver.driver" />
                     @if (driver.driver.number) {

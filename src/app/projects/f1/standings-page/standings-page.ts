@@ -214,7 +214,7 @@ export class StandingsPageComponent {
 
     const route = this.activeTab() === 'drivers' ? 'driver' : 'team';
     void this.router.navigate([
-      `/${route}`,
+      `/apps/f1/${route}`,
       this.selectedSeason(),
       this.activeTab() === 'drivers' ? row.id : (row.teamId ?? row.id),
     ]);

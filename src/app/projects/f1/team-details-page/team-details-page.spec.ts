@@ -143,7 +143,7 @@ describe('TeamDetailsPageComponent', () => {
     expect(fixture.nativeElement.textContent).toContain('Driver One');
     expect(fixture.nativeElement.textContent).toContain('Driver Two');
     expect(fixture.nativeElement.querySelector('.driver-link').getAttribute('href')).toBe(
-      `/driver/${season}/driver_1`,
+      `/apps/f1/driver/${season}/driver_1`,
     );
     expect(fixture.nativeElement.textContent).toContain('100');
     expect(
