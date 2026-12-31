@@ -62,4 +62,4 @@ npm test
 
 ## GitHub Pages
 
-The workflow in `.github/workflows/deploy-pages.yml` builds and deploys the site when changes are pushed to `master`. In the repository settings, configure **Pages → Build and deployment → Source → GitHub Actions**. The workflow builds with the repository-name base path and includes a fallback page for client-side routes.
+The workflow in `.github/workflows/deploy-pages.yml` builds and deploys the site when changes are pushed to `master`. Configure **Settings → Pages → Build and deployment → Source → GitHub Actions**. The site is served at [nikosama7.github.io/me](https://nikosama7.github.io/me/); the workflow builds with the repository-name base path and includes a fallback page for client-side routes.
