@@ -11,7 +11,7 @@ Personal portfolio and CV site built with Angular. The Formula 1 race centre is 
 
 ## Portfolio
 
-The public homepage includes professional experience, skills, education, and selected contact links. It uses the newer Profile CV for current role history and the older CV for education details. Street address, phone numbers, birth date, and conflicting language proficiency details are intentionally excluded.
+The public homepage includes a profile portrait, professional experience, skills, education, and selected contact links. It uses the newer Profile CV for current role history and the older CV for education details. Street address, phone numbers, birth date, and conflicting language proficiency details are intentionally excluded.
 
 The supplied LinkedIn profile is linked from the page and was used to verify the professional headline and current role.
 

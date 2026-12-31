@@ -15,9 +15,13 @@ describe('PortfolioPageComponent', () => {
     expect(content).toContain('Nikolaos Amartolos');
     expect(content).toContain('Software Engineer');
     expect(content).toContain('Computational Mechanics');
-    expect(content).not.toContain('[REDACTED]');
-    expect(content).not.toContain('[REDACTED]');
-    expect(content).not.toContain('[REDACTED]');
+    expect(content).not.toMatch(/\b(?:street address|phone number|date of birth)\b/i);
+    expect(content).not.toMatch(/\b\d{2}\/\d{2}\/\d{4}\b/);
     expect(fixture.nativeElement.querySelector('a[href="/apps/f1"]')).toBeTruthy();
+    expect(
+      fixture.nativeElement
+        .querySelector('img[alt="Portrait of Nikolaos Amartolos"]')
+        ?.getAttribute('src'),
+    ).toBe('images/profile.png');
   });
 });
